@@ -27,11 +27,13 @@ export function StatusIndicator({ className = '' }: StatusIndicatorProps) {
     // Verificar status imediatamente
     checkStatus();
     
-    // Verificar a cada 30 segundos
-    const interval = setInterval(checkStatus, 30000);
+    // Verificar a cada 30 segundos quando online, a cada 10 segundos quando offline
+    const getIntervalTime = () => status === 'offline' ? 10000 : 30000;
+    
+    const interval = setInterval(checkStatus, getIntervalTime());
     
     return () => clearInterval(interval);
-  }, []);
+  }, [status]);
 
   const getStatusIcon = () => {
     switch (status) {

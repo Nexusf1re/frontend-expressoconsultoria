@@ -47,7 +47,7 @@ export function ChartOptionsFilter({
   onLimitChange,
   onOrderChange,
 }: ChartOptionsFilterProps) {
-  const isTimeSeries = chartType === 'line' || chartType === 'area';
+  const isTimeSeries = chartType === 'line';
   const isCategorical = chartType === 'pie' || chartType === 'bar';
 
   return (
@@ -57,7 +57,7 @@ export function ChartOptionsFilter({
         <h3 className="text-sm font-medium text-gray-900">Opções do Gráfico</h3>
       </div>
 
-      {/* Agrupamento temporal (para line/area) */}
+      {/* Agrupamento temporal (para line) */}
       {isTimeSeries && (
         <div>
           <label className="block text-xs font-medium text-gray-700 mb-2">

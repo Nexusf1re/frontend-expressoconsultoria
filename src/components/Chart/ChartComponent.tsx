@@ -11,7 +11,7 @@ import {
   Legend,
   Filler,
 } from 'chart.js';
-import { Bar, Line, Pie, Doughnut } from 'react-chartjs-2';
+import { Bar, Line, Doughnut } from 'react-chartjs-2';
 import type { ChartData, ChartType, PieDataPoint, SeriesResponse } from '../../types/api';
 
 // Registra os componentes do Chart.js
@@ -103,8 +103,6 @@ export function ChartComponent({ type, data, isLoading }: ChartComponentProps) {
         return renderBarChart();
       case 'line':
         return renderLineChart();
-      case 'area':
-        return renderAreaChart();
       default:
         return <div>Tipo de gráfico não suportado</div>;
     }
@@ -223,49 +221,6 @@ export function ChartComponent({ type, data, isLoading }: ChartComponentProps) {
     );
   };
 
-  const renderAreaChart = () => {
-    const seriesData = data as SeriesResponse;
-    
-    const chartData = {
-      labels: seriesData.labels,
-      datasets: seriesData.datasets.map((dataset, index) => ({
-        label: dataset.label,
-        data: dataset.data,
-        borderColor: colors[index % colors.length],
-        backgroundColor: colors[index % colors.length] + '40',
-        borderWidth: 2,
-        fill: true,
-        tension: 0.4,
-        pointBackgroundColor: colors[index % colors.length],
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6,
-      })),
-    };
-
-    return (
-      <Line
-        data={chartData}
-        options={{
-          ...defaultOptions,
-          scales: {
-            y: {
-              beginAtZero: true,
-              grid: {
-                color: 'rgba(0, 0, 0, 0.1)',
-              },
-            },
-            x: {
-              grid: {
-                display: false,
-              },
-            },
-          },
-        }}
-      />
-    );
-  };
 
   return (
     <div className="chart-container">

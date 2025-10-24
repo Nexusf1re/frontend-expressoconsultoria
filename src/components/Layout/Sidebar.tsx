@@ -2,7 +2,6 @@ import {
   BarChart3, 
   PieChart, 
   LineChart, 
-  AreaChart,
   Settings,
   X
 } from 'lucide-react';
@@ -19,7 +18,6 @@ const chartTypes = [
   { type: 'pie' as ChartType, label: 'Pizza', icon: PieChart },
   { type: 'bar' as ChartType, label: 'Barras', icon: BarChart3 },
   { type: 'line' as ChartType, label: 'Linha', icon: LineChart },
-  { type: 'area' as ChartType, label: 'Área', icon: AreaChart },
 ];
 
 export function Sidebar({ 

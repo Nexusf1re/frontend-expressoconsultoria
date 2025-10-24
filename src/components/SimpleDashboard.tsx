@@ -55,7 +55,6 @@ export function SimpleDashboard() {
                     <option value="pie">Pizza</option>
                     <option value="bar">Barras</option>
                     <option value="line">Linha</option>
-                    <option value="area">Área</option>
                   </select>
                 </div>
 

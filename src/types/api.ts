@@ -1,4 +1,4 @@
-export type ChartType = 'pie' | 'line' | 'bar' | 'area';
+export type ChartType = 'pie' | 'line' | 'bar';
 export type GroupBy = 'day' | 'week' | 'month';
 export type Dimension = 'category' | 'region' | 'product' | 'channel';
 export type Metric = 'sum(amount)' | 'avg(amount)' | 'count(*)';

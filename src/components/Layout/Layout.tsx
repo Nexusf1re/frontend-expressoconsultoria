@@ -24,7 +24,6 @@ export function Layout({ children, selectedChartType, onChartTypeChange }: Layou
     <div className="min-h-screen bg-gray-50">
       <Header 
         onMenuToggle={handleMenuToggle}
-        isMenuOpen={isMenuOpen}
       />
       
       <div className="flex">

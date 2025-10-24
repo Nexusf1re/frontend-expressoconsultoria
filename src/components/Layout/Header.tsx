@@ -1,11 +1,11 @@
 import { BarChart3, Menu } from 'lucide-react';
+import { StatusIndicator } from '../StatusIndicator';
 
 interface HeaderProps {
   onMenuToggle: () => void;
-  isMenuOpen: boolean;
 }
 
-export function Header({ onMenuToggle, isMenuOpen }: HeaderProps) {
+export function Header({ onMenuToggle }: HeaderProps) {
   return (
     <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
       <div className="flex items-center space-x-3">
@@ -31,10 +31,7 @@ export function Header({ onMenuToggle, isMenuOpen }: HeaderProps) {
       </div>
 
       <div className="flex items-center space-x-4">
-        <div className="hidden sm:flex items-center space-x-2 text-sm text-gray-500">
-          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-          <span>Sistema Online</span>
-        </div>
+        <StatusIndicator className="hidden sm:flex" />
       </div>
     </header>
   );

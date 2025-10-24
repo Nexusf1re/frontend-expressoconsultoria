@@ -30,7 +30,7 @@ export function Dashboard() {
   const isDateRangeTooLong = startDate && endDate && 
     (new Date(endDate).getTime() - new Date(startDate).getTime()) / (1000 * 60 * 60 * 24) > 365;
   
-  const isTimeSeriesValid = (chartType === 'line' || chartType === 'area') && groupBy;
+  const isTimeSeriesValid = chartType === 'line' && groupBy;
   const isCategoricalValid = (chartType === 'pie' || chartType === 'bar') && dimension;
   
   const canFetchData = isDateRangeValid && !isDateRangeTooLong && 
@@ -46,8 +46,8 @@ export function Dashboard() {
       order,
     };
 
-    // Para gráficos de série temporal (line/area), precisamos de groupBy
-    if (chartType === 'line' || chartType === 'area') {
+    // Para gráficos de série temporal (line), precisamos de groupBy
+    if (chartType === 'line') {
       return {
         ...baseQuery,
         groupBy: groupBy || 'day',
@@ -111,7 +111,7 @@ export function Dashboard() {
     setChartType(type);
     
     // Resetar filtros específicos quando mudar o tipo
-    if (type === 'line' || type === 'area') {
+    if (type === 'line') {
       setGroupBy('day');
       setDimension(undefined);
     } else {

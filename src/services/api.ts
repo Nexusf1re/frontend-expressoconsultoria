@@ -14,26 +14,37 @@ class ApiService {
     
     console.log('🌐 Fazendo requisição para:', url);
     
-    const response = await fetch(url, {
-      headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers,
-      },
-      ...options,
-    });
+    try {
+      const response = await fetch(url, {
+        headers: {
+          'Content-Type': 'application/json',
+          ...options?.headers,
+        },
+        ...options,
+      });
 
-    console.log('📡 Resposta recebida:', response.status, response.statusText);
+      console.log('📡 Resposta recebida:', response.status, response.statusText);
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      console.error('❌ Erro na API:', errorData);
-      throw new Error(
-        errorData.error?.message || 
-        `HTTP error! status: ${response.status}`
-      );
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        console.error('❌ Erro na API:', errorData);
+        throw new Error(
+          errorData.error?.message || 
+          `HTTP error! status: ${response.status}`
+        );
+      }
+
+      return response.json();
+    } catch (error) {
+      // Tratar erros de rede (backend offline, timeout, etc.)
+      if (error instanceof TypeError && error.message.includes('fetch')) {
+        throw new Error('Backend não está acessível. Verifique se o servidor está rodando.');
+      }
+      if (error instanceof Error && error.name === 'AbortError') {
+        throw new Error('Timeout: Backend não respondeu a tempo.');
+      }
+      throw error;
     }
-
-    return response.json();
   }
 
   async getChartData(type: ChartType, query: ChartQuery): Promise<ChartData> {
@@ -55,7 +66,20 @@ class ApiService {
   }
 
   async getHealth(): Promise<HealthResponse> {
-    return this.request<HealthResponse>('/health');
+    // Timeout de 5 segundos para verificação de saúde
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    
+    try {
+      const result = await this.request<HealthResponse>('/health', {
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      return result;
+    } catch (error) {
+      clearTimeout(timeoutId);
+      throw error;
+    }
   }
 }
 

@@ -97,11 +97,11 @@ export function FiltersPanel({
           />
 
           {/* Validações */}
-          {chartType === 'line' || chartType === 'area' ? (
+          {chartType === 'line' ? (
             !groupBy && (
               <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
                 <p className="text-sm text-yellow-700">
-                  ⚠️ Para gráficos de linha/área, selecione um agrupamento temporal
+                  ⚠️ Para gráficos de linha, selecione um agrupamento temporal
                 </p>
               </div>
             )
